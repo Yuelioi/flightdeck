@@ -1,111 +1,115 @@
-# Flightdeck format and writing guide
+# Writing a Flightdeck handoff
 
-Flightdeck documents are ordinary Markdown. Headings make recovery predictable, but there is no
-parser schema, required frontmatter, revision ledger, or generated state.
+[中文指南](format.zh.md) · [Example workspace](../examples/deck/README.md)
 
-## Deck
+Use ordinary Markdown. A useful handoff lets the next session identify the intended result,
+see what is already true and take one concrete action. Leave short, self-contained tasks
+outside the desk.
 
-`flightdeck/deck.md` contains one Open Work list and a few stable project links:
+## Deck and shared overview
+
+For the first durable goal, create `flightdeck/deck.md`, `flightdeck/work/index.md` and
+one record. Keep `/flightdeck/` ignored at repository root. Verify that the desk is untracked.
+Preserve existing project instructions. When a pointer is useful, see the
+[repository entry guidance](../plugins/flightdeck/skills/flightdeck/references/navigation.md).
 
 ```markdown
 # Flightdeck
 
-## Open Work
+Flightdeck version: 3.1.0
 
-- **Focus:** [Ship alpha.7](work/ship-alpha7/index.md)
-- [Improve examples](work/improve-examples/index.md)
+## Focus
+
+- [Release notes](work/release-notes/work.md)
 
 ## Project links
 
-- [Repository context](../CONTEXT.md) — stable project vocabulary.
+- [Work overview](work/index.md)
 ```
 
-When Open Work exists, exactly one entry is marked Focus. An empty list has no Focus. Do not list
-Finished or Stopped Work, local stages, Slices, commits, or historical logs here.
+Use the loaded plugin's full version including build metadata, or the standalone skill's
+`metadata.version`. Preserve it during ordinary work. Only a [verified upgrade](upgrade.md)
+refreshes it.
 
-## Work page
+In `work/index.md`, link each record by purpose, as in the
+[example overview](../examples/deck/flightdeck/work/index.md).
+Keep all Work discoverable here, including finished and unfocused records. Existing useful
+folder overviews can still link to the record. Add other indexes when they help readers
+choose among several paths. Give each entry a stable purpose. Keep status, evidence and
+dates in the record. Check actual incoming and outgoing links on moves.
 
-Every `work/<id>/index.md` uses Goal, Status, Current, and Next. Progress, Work rules, and References
-appear only when useful.
+## A simple record
 
-- **Goal:** the independently focusable outcome the Work exists to achieve;
-- **Status:** `Open`, `Finished`, or `Stopped`;
-- **Current:** the present Work-level truth, including a blocker when one exists;
-- **Next:** one executable action and the current execution pointer, with at most three local links
-  required to perform it;
-- **Progress:** a short recent summary, not a permanent log;
-- **Work rules:** temporary constraints every recovery must see;
-- **References:** useful supporting material that remains lazy.
+The [full example](../examples/deck/flightdeck/work/release-notes/work.md) fits in
+`work/release-notes/work.md`. Write just enough for these four questions.
 
-Use `None` for Next only after Work becomes Finished or Stopped. There is no `Read now` section:
-immediate recovery links belong directly in the Next sentence.
+| Heading | What the reader needs |
+| --- | --- |
+| Goal | Which outcome is intended? How can we verify it? Link to acceptance if it lives elsewhere. |
+| Status | Is the Work `Open`, `Finished` or `Stopped`? |
+| Current | What is already true? Include relevant evidence, constraints or the specific blocker. |
+| Next | Where should execution resume? Give one concrete action with essential links. Use `None` for terminal records. |
 
-## Work context
+Keep background links in References. When multiple sessions actually work in parallel, add
+Scope where boundaries need clarification. Check the other operator's overlapping responsibilities
+without executing their Next. Reread shared files before changing them and preserve unrelated edits.
 
-`context.md` is required and always read on recovery. Store only stable goal-specific facts,
-constraints, decisions, and terms. Its internal headings are optional. Do not copy Current, Progress,
-the complete Plan, or session narration into it.
+## When to split a record
 
-Root `CONTEXT.md` remains the authority for project-wide language and product boundaries.
+| Need | Where it goes |
+| --- | --- |
+| Extensive stable constraints or decisions | `context.md`, linked from the record. Keep urgent constraints visible in the record. |
+| Ordered stages, dependencies or substantial acceptance criteria | `plan.md`. Update it when the intended route changes. Keep actual results in Work or a Slice. |
+| A stage needs a separate handoff | Link a Slice from the Work or Plan. Write its Outcome, Current and Next. Link to the active stage in the Work's Next. |
+| Uncertain approach | Record the question, evidence needed and next investigation. A design decision alone cannot complete implementation. |
+| Goal-specific supporting output | Link the specification, review or research from the Work. Use a local `references/` folder when useful. |
 
-## Plan and Slices
+For example, the [CSV export record](../examples/deck/flightdeck/work/add-csv-export/work.md)
+links to acceptance in its Plan and a handler Slice with its own output contract. Read the
+parts needed to implement or verify the current action.
 
-Create `plan.md` only for meaningful stages, acceptance checks, or route uncertainty. The Plan owns
-ordered completion; it does not repeat the Work Goal, Current, or current execution pointer.
+## Recovery and completion
 
-```markdown
-## Delivery
+Prefer an explicit goal, then the established session assignment. With neither, follow a sole
+Focus. Use purpose summaries to resolve other requests. Ask once when several choices still fit.
+Inspect the selected record, applicable constraints and live changes. Respect work already done
+after the last save. On resuming an unfocused Open Work, restore its shortcut. A list, history
+request or read-only review leaves the desk untouched. For a progress inquiry, distinguish
+what is visible in the files from what a test has proved. Leave pending checks for execution
+unless the user asks to run them. When the next action depends on exact wording or values,
+point to the Goal or link to the original source. Keep one authoritative copy.
 
-- [x] Define the public contract.
-- [ ] [Deliver the streaming handler](slices/deliver-streaming-handler.md)
-```
+Start at Next and continue to the authorized outcome, respecting any narrower stopping point.
+If one route fails, try another within scope. Keep the goal fixed unless the user approves a
+change. Finish independent work while a decision is pending. When a retry would waste effort,
+note the failed approach, the evidence and what would make another attempt worthwhile in
+Current. Check that condition on recovery.
 
-A Slice expands exactly one linked Plan item when its deliverable or decision needs durable detail.
-Every Slice requires only Outcome, Current, and Next. Add Steps, Decisions, Verification, and
-References when they carry real information. Do not add status frontmatter, revision metadata,
-mandatory empty sections, a Slice map, or another completion rollup.
+For example, an export test may need a sample only the customer can supply. Verify the
+independent header checks now. Record which test still needs the sample and how to rerun it.
+Keep the Work open until the required check passes.
 
-A Decision Slice records one route-shaping decision; a separate Delivery Slice implements it. When
-the route is still foggy, an optional `Not yet specified` Plan section may hold in-scope uncertainty
-without checkboxes until it can be formulated precisely.
+Save a changed handoff at a milestone or before switching sessions. A request to save only
+or end the day preserves Focus and stops execution. Putting a Work aside removes only that
+shortcut and keeps it open.
 
-## References and specialist outputs
+During delivery, compare the entire goal with actual results. Missing evidence, failed checks,
+unresolved decisions or an explicit pending review keep it `Open` with an actionable Next.
+When all requirements hold, record the evidence and mark it `Finished` without a routine
+sign-off. Use `Stopped` only for deliberate cancellation or supersession of an unmet goal.
+For either terminal state, keep the files and overview entry, set Next to `None` and remove
+only this Work from Focus. No save or status change authorizes Git writes or publication.
 
-Route supported Work-scoped research, specifications, reviews, and similar documents into
-`work/<id>/references/`. Route Work-scoped domain meaning into `context.md`, and execution order into
-the Plan and its Slices. Keep filenames descriptive and the References directory flat until volume
-justifies a subject directory.
+## Project material
 
-Source changes, prototypes or assets owned by source, external-system records, temporary files, and
-unsupported third-party outputs stay at their authoritative location and are linked. Project-wide
-language belongs in root `CONTEXT.md`; ADRs belong in `docs/adr/`.
+Read relevant guidance through a direct link or matching summary. Create a library when it
+has a useful first entry. Keep each conclusion in one place.
 
-## Recovery and Save
-
-Recovery reads the selected Work page and context, an existing low-resolution Plan, at most three
-local links from Next, and live Git state. Before execution it inspects Knowledge subject/topic
-paths and reads only guidance relevant to the current action. It does not preload every Slice,
-Reference, Knowledge document, historical Work, or Git history.
-
-Save updates Slice detail, Plan completion, Work Current/Next, stable context, and Deck navigation
-only when their own recovery meaning changed. Save edits Markdown only and does not imply a Git
-operation.
-
-## Knowledge
-
-Treat `flightdeck/knowledge/` as the demand-grown project operating playbook. Put one independently
-applicable, current positive practice under each organic `<subject>/<topic>.md` path. Use clear
-headings, concise examples, and source links when helpful; do not pre-seed a taxonomy or starter set.
-
-Before executing a new or recovered action, Work proactively checks for applicable Knowledge. It
-reads relevant existing Work links first, inspects subject/topic paths against the request and
-Work Goal, Current, and Next, then searches headings only inside plausible subjects when path names
-are insufficient. Read matching guidance before acting; do not ask the user to locate the library.
-Guidance is advisory. Put it in Next only when immediately required, under References when a fresh
-session needs continuing support, and do not log ordinary consultation.
-
-Promote a Work conclusion only when current evidence verifies it, another independent Work is
-plausibly likely to benefit, and it can be rewritten as self-contained project-specific positive
-guidance. Rewrite or remove disproven material and keep unresolved replacement research in Work.
-Do not add required frontmatter, kinds, activation rules, routing fields, revisions, histories,
-stale flags, recheck ledgers, trap classifications, or a Knowledge index or registry.
+- `knowledge/` holds verified reusable practices. Preserve useful versions with their applicable
+  scope. Optional verification dates and Git baselines reflect actual checks. Disclose uncommitted
+  differences. See [Knowledge](../plugins/flightdeck/skills/flightdeck/references/knowledge.md).
+- `troubleshooting/` records symptoms, conditions, cause, remedy, evidence and limits. Check
+  a matching fix against the current environment before applying it.
+- Root `references/` holds shared evidence with provenance. Keep unresolved work in its record.
+  Link code, project documentation and external records at their existing locations. Preserve
+  the contents of archived sources.

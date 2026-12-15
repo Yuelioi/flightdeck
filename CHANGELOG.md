@@ -2,7 +2,32 @@
 
 Notable user-facing changes are recorded here.
 
-## Unreleased
+## v3.1.0 — 2026-12-16
+
+If you keep personal records in an older clone of this repository, back up the root
+`flightdeck/` directory before updating. The update removes previously tracked workspace
+files and keeps new records local. Other projects are unaffected.
+
+### Changed
+
+- Resume a task by name in a new Codex session with GPT-6.3 Astra. Work continues
+  from Next through the requested outcome and its checks, or stops where you specify.
+- Complete independent work when one part is blocked. Preserve useful failure evidence
+  and retry conditions for the next session.
+- Ask for progress without running pending checks. Save exact wording and values in
+  one place so the next session can check them against the original source.
+- Resume a simple task from one Work record. A shared overview keeps every goal discoverable
+  after it leaves Focus. Add plans, context, stage details and folder overviews only as needed.
+- Open the relevant evidence and project guidance on demand. Existing detailed Work and
+  direct links can coexist in the same workspace.
+- Finish once the full goal and required checks pass. Explicit review requirements, failed
+  checks and unresolved decisions keep Work open.
+- Save for the day without losing Focus. Put a task aside independently of other priorities.
+  Parallel sessions can describe their responsibilities in the Work record.
+- Reuse verified practices, version-specific guidance and past fixes. Keep shared sources in
+  project References and goal-specific outputs with their Work.
+- Keep the package version from workspace creation or the last verified upgrade. Ordinary
+  sessions skip version comparisons and leave existing workspaces in place.
 
 ## v3.0.0-alpha.8 — 2026-08-02
 

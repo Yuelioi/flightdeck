@@ -1,10 +1,11 @@
 # Flightdeck
 
-## Open Work
+Flightdeck version: {loaded-package-version}
 
-- **Focus:** [{Work title}](work/{work-id}/index.md)
-- [{Another Open Work}](work/{other-work-id}/index.md)
+## Focus
+
+- [{Work title}](work/{work-id}/work.md)
 
 ## Project links
 
-- [{Stable project context}]({project-context-path}) — {why it is useful across Work}.
+- [Work overview](work/index.md) — browse by purpose.

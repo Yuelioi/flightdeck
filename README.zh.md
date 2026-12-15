@@ -1,106 +1,95 @@
 # Flightdeck
 
-Flightdeck 是一个面向 AI 的 Markdown 长期工作台。新会话无需依赖旧聊天，就能恢复一个目标、
-当前事实、下一步、稳定上下文、执行细节和相关链接。
+[English](README.md)
 
-发布产品只有 Markdown 与宿主 manifests；没有服务器、CLI、数据库、schema、generator、私有
-checkpoint 图或生成态。
+Flightdeck 把项目目标、进度和下一步保存在本地 Markdown 文件里。换个会话，直接说出要继续的任务，
+AI 就能对照原目标核对文件，从上次停下的地方接手。Codex 和 Claude Code 共用同一份技能。
 
-## 文件模型
+## 在 GPT-6.3 Astra 中使用 Flightdeck 3.1
+
+Flightdeck 3.1 已适配 **GPT-6.3 Astra**，并在 Codex CLI 0.178.0 上实测。
+按[本地使用](#本地使用)安装并配置仓库入口后，在项目目录运行 `codex --model gpt-6.3-astra`。
+可以在三个不同的会话里这样试。
+
+1. **记下目标**。“用 Flightdeck 记下 CSV 导出任务。只导出筛选后可见的订单。今天先保存，不改代码。”
+2. **查看进度**。“CSV 导出做到哪了？只读查看。” Codex 会核对已有记录和实际文件，不运行待验收的测试，也不改文件或 Focus。
+3. **继续交付**。“继续 CSV 导出。” Codex 会找回原来的筛选要求，在授权范围内完成任务并验证结果。
+
+**Next** 指明从哪里接手。想让它提前停下，可以说“只检查 CSV 表头，查完就停”。
+如果有一项缺少你提供的材料，Codex 会先做完不受影响的部分，记下还缺什么，下次继续时再检查材料是否已补齐。
+
+## 从一份记录开始
+
+短任务直接做。需要跨会话接续时，再让 Flightdeck 记下目标。首次交接会在 Git 忽略的本地工作台创建三个文件。
 
 ```text
 flightdeck/
-  deck.md
-  work/<work-id>/
-    index.md
-    context.md
-    plan.md          # 可选的完成汇总
-    slices/          # 仅保存从 Plan 展开的持久执行细节
-    references/      # 可选；由本 Work 拥有的产物
-  knowledge/<subject>/<topic>.md
+  deck.md                   # Focus 快捷入口和项目链接
+  work/
+    index.md                # 按用途查找全部 Work
+    release-notes/work.md   # 这个目标的恢复记录
 ```
 
-- `deck.md` 只有一份 Open Work 列表；非空时恰好标记一个 Focus，并可保留少量稳定项目链接。
-  Focus 只是导航，不是生命周期状态。
-- `index.md` 是恢复入口，负责 Goal、Status、Current、Next 和当前执行指针。Work 只有 `Open`、
-  `Finished`、`Stopped` 三种状态。
-- `context.md` 保存该目标稳定的事实、约束、决策与术语。
-- `plan.md` 按需创建，负责阶段顺序和 Slice 完成汇总，不复制 Work 状态。
-- Slice 保存必须跨新会话或提交恢复的一个交付物或决定。Step 留在 Slice 内；每个 Slice 都由
-  一个 Plan 项链接。
-- `knowledge/` 是按真实需求增长的项目操作手册，保存跨 Work 可复用的当前正向实践。
+以后每个简单目标只需新增一份 `work.md`。在 **Goal** 写目标和验收条件，在 **Status** 标明状态，
+在 **Current** 留下证据或阻塞原因，在 **Next** 写一个可执行的动作。
+[同一工作台](examples/deck/README.md)里有[单文件交接](examples/deck/flightdeck/work/release-notes/work.md)
+和[分阶段的 CSV 导出](examples/deck/flightdeck/work/add-csv-export/work.md)两种示例。
 
-Finished 或 Stopped 的 Work 保留稳定路径，但离开 Deck 的 Open Work 列表。
+## 可以这样说
 
-## 自然语言操作
+| 请求 | 会发生什么 |
+| --- | --- |
+| “用 Flightdeck 开始做 CSV 导出，下载结果要符合当前筛选条件。” | 复用匹配的 Work，或记录新目标并加入 Focus 和总目录，然后开始执行。 |
+| “还有哪些工作没做完？” | 从总目录和工作记录列出未完成的任务，包括已移出 Focus 的工作。 |
+| “今天就到这里，保存一下。” | 写下实际进度和下一步，保留 Focus，停止执行。 |
+| “先放下导出，继续写发布说明。” | 只移除导出的快捷入口，把发布说明放回 Focus 继续执行。导出仍为 Open。 |
+| “最终文案要等我审核后才能结束。” | 即使其他检查通过，也会保留待审核状态。 |
+| “导出接口即将下线，取消这项工作。” | 记下取消原因，保留已有文件供日后查阅。 |
 
-用户只需用普通语言表达意图：开始一项长期工作、继续指定或 Focus Work、切换会话前保存，
-或结束/停止 Work。由 Flightdeck 判断哪些可见文档需要维护。
+新会话优先匹配指定目标，只有一个 Focus 时可以直接说“继续”。仍有多个候选时才询问一次。
+Focus 可同时保留多项工作。实际并行时，向每个会话说明职责，核对交叉范围，保留对方的改动。
 
-恢复时读取选中的 Work page、必需 context、已有的低分辨率 Plan、Next 中最多三个必需本地
-链接以及实时 Git 状态；同时检查 Knowledge 的 subject/topic 路径，并且只读取与当前动作相关
-的指导。其他 Work、Slices、References 和无关 Knowledge 保持惰性。
+整个目标和必要检查通过后，直接标记为 `Finished`。检查失败、缺少证据或仍需指定审核时保持 `Open`。
+明确取消或替代未达成的目标才标记为 `Stopped`。两种终态都在原记录中保留结果，Next 写 `None`，
+只移除这一项 Focus。变更交付目标前会征求你的同意。保存和结束工作都不会自动提交或发布。
 
-Save 只重写恢复语义发生实质变化的文档，绝不自动 stage、commit、push、tag、建分支或创建
-私有 Git checkpoint。
+## 任务变复杂时
 
-## 复杂与不确定的 Work
+- Codex 的 [Persistent 模式](https://learn.chatgpt.com/docs/long-running-work)可让当前会话连续执行多个阶段或等待输入。
+  Flightdeck 负责保留下一次会话需要的交接记录。保存 Work 不会开启该模式或启动后台任务。
+- 需要说明顺序、依赖与验收时，链接 `plan.md`。较长的稳定背景放在 `context.md`。
+  需单独交接的阶段可以写成 Slice。路线不明时先写清待解决的问题和判断依据。
+- `knowledge/` 保存已验证的实践，`troubleshooting/` 保存排障经验，`references/` 保存共享证据。
+  复用旧解法前核对当前环境。可以直链相关正文，有多个方向需要选择时再建目录概述。
+- 项目文档、代码与外部记录保留在权威位置，由 Work 引用。公开示例使用虚构内容，放在本地工作台之外。
 
-只有目标确实需要多个阶段或验收项时才创建 Plan；只有某个 Plan 项需要独立持久的 Current 与
-Next 时才创建 Slice。
+## 本地使用
 
-当 Goal 清楚但路线不清楚时，可使用 Wayfinding 阶段，一次解决一个 Decision Slice。
-`Not yet specified` 可以保留尚无法精确表述的不确定性；Delivery Slice 必须分开，避免把“已
-决定”误作“已交付”。
+**从旧版更新本仓库时**，如果在根目录 `flightdeck/` 里保存过个人记录，请先备份，再拉取 3.1。
+这次更新会移除原先由 Git 跟踪的工作台文件。安装插件不会改动其他项目的工作台。
 
-## 专业 skill 产物
-
-Flightdeck 将受支持、属于某个 Work 的领域上下文、决策、研究、规格、审查和执行拆解写入
-owning Work。源码变更、外部系统记录、临时文件和不受支持的产物保留在权威自然位置并链接。
-
-项目级术语仍在根 `CONTEXT.md`，架构决策仍在 `docs/adr/`。Handoff 由普通 Flightdeck Save
-代替，不再建立另一份协议文档。
-
-## Knowledge
-
-Knowledge 是按真实需求增长的项目操作手册；每个自然 subject 路径只保存一项可独立应用的
-正向实践，例如 `flightdeck/knowledge/ui/form-errors.md`。它既不是宽泛的项目记忆，也不是
-强制规则仓库。
-
-执行新建或恢复的当前动作之前，Work 会主动检查相关 Knowledge，无需用户指出目录。它先读取
-Work 已链接的相关指导，再检查 subject/topic 路径；仅在可能相关的 subject 内搜索标题并读取
-命中文档。路径检查是例行发现步骤，无关正文仍保持惰性。指导只影响判断；普通查阅不留日志，
-只有新会话仍需要时才持久链接。只晋升已经验证、很可能跨 Work 复用且可自包含的结论；被事实
-推翻的指导应重写或删除，未解决的研究留在 Work。不要增加强制 taxonomy、索引、kind、激活或
-路由字段、revision、history、stale 标记、recheck ledger 或 trap 分类。
-
-## 操作边界
-
-Flightdeck 假定同一仓库同一时刻只有一个顶层 AI 会话。该会话可以协调子代理，但必须统一
-汇总权威 Work 状态；Flightdeck 不提供跨顶层会话的锁、认领或兼容协议。
-
-## 本地插件
-
-`plugins/flightdeck` 是 Codex 与 Claude 共用的自包含插件包。在本仓库的 Codex marketplace
-中运行：
+将本仓库注册为 Codex 的 `flightdeck-local` 市场后，运行以下命令安装。
 
 ```text
 codex plugin add flightdeck@flightdeck-local
 ```
 
-Claude Code 本地开发可直接加载：
+本地开发时，Claude Code 可在仓库根目录直接加载同一份插件。
 
 ```text
 claude --plugin-dir plugins/flightdeck
 ```
 
-## 文档
+安装后新开会话。已有工作台按需单独升级。Deck 标题下的版本记录创建或最近一次通过验证的升级，
+日常恢复和保存都保留原值。
 
-- [格式与写作指南](docs/format.md)
-- [升级旧版或已偏移的 workspace](docs/upgrade.md)
-- [完整示例](examples/deck/README.md)
+想直接说“今天收工”时，检查仓库指令是否已有 [Flightdeck 入口](plugins/flightdeck/skills/flightdeck/references/navigation.md#repository-entry)，
+缺少时再补。没有入口也可以在请求里点名 Flightdeck，或在 Codex CLI 中用 `$flightdeck` 选择技能。
+
+## 进一步阅读
+
+- [格式与写作指南](docs/format.zh.md)
+- [检查或升级工作台](docs/upgrade.zh.md)
 - [架构决策](docs/adr/)
-- [贡献说明](.github/CONTRIBUTING.md) 与 [安全策略](.github/SECURITY.md)
-- [English README](README.md)
-
-Flightdeck 使用 MIT License。
+- [贡献说明](.github/CONTRIBUTING.md)与[安全策略](.github/SECURITY.md)
+- [MIT 许可证](LICENSE)

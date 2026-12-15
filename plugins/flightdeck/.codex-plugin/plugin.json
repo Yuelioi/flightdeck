@@ -1,6 +1,6 @@
 {
   "name": "flightdeck",
-  "version": "3.0.0-alpha.8+codex.20260802212946",
+  "version": "3.1.0+codex.20261215225931",
   "description": "An AI-first Markdown work desk for durable repository work",
   "author": {
     "name": "Yueli",
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "Flightdeck",
     "shortDescription": "Resume durable repository Work from Markdown",
-    "longDescription": "Recover and maintain durable Work, Plans, Slices, context, and specialist outputs through human-readable Markdown.",
+    "longDescription": "Resume a repository task from its goal, evidence and next action. Add a plan or detailed context when a larger task needs it.",
     "developerName": "Yueli",
     "category": "Productivity",
     "capabilities": [

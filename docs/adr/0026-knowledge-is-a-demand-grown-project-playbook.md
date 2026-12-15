@@ -20,3 +20,5 @@ need-trigger into a proactive bounded check before execution.
   rather than adding stale, revision, or recheck metadata to Knowledge.
 - Keep one independently applicable practice per topic file under organically named subjects.
   Subjects grow only from qualifying Work conclusions, not from a required taxonomy or starter set.
+
+Current behavior is refined by [ADR-0030](0030-knowledge-keeps-useful-versions-and-verification-anchors.md).

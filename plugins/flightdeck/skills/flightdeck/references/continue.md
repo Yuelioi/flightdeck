@@ -1,21 +1,11 @@
-# Continue work
+# Recover or list Work
 
-Recover from the repository, not from assumed chat history.
+Use the user's named goal or clearly matching assignment first, then this session's established Work. For an unqualified continuation with one Focus, follow it. Look up other goals by purpose in `work/index.md`. If the choice is still unclear, show the plausible options and ask once. Do not change files, start a new task or execute a guessed Next while the choice is unresolved.
 
-1. Resolve the Work in this order: an exact Work named by the user, the valid deck Focus, or the
-   only Work whose Status is Open. If several remain plausible, show their titles, statuses, and
-   Next actions and ask the user to choose.
-2. Read the selected `index.md` and `context.md` completely.
-3. If `plan.md` exists, read its low-resolution order and completion state. Follow only the zero
-   through three local links written into Next; this normally opens the current Slice or immediate
-   material. Keep other Slices, References, Knowledge, and Work lazy.
-4. Inspect live Git status and the files relevant to Next. Do not assume the handoff is newer than
-   the working tree.
-5. Summarize Goal, Current, Next, important constraints, and uncommitted state. Note any stale or
-   missing link plainly.
-6. Perform the main skill's bounded Knowledge check for the current action. Treat selected guidance
-   as advisory.
-7. Continue with the Next action unless the user asked only to inspect or list resumable work.
+Read the selected `work.md` first. If a link leads through an existing overview, follow its record link. Follow relevant constraints, acceptance and immediate dependencies, including older detailed Plans when they own acceptance. Check current files, Git state and the latest verification for the selected goal. Skip completed steps. Recheck whether a saved blocker still applies before retrying a failed approach or asking again. Do not preload other Work, library overviews or project history.
 
-The deck contains only Open Work. Finished and Stopped Work remains at its stable path and is opened
-only when named or relevant as history.
+- For a list, use purpose summaries and consult records only for requested state or Next. When asked for progress only, distinguish visible changes from verified results. Leave Next and project scripts unexecuted, even if a test appears harmless.
+- When resuming execution of an unfocused Open Work, add its shortcut back to Focus. Reread Deck first and preserve other entries. Inspection alone never changes Focus.
+- An unfinished check, missing permission or requested reviewer decision remains specific and actionable. A historical request for routine confirmation alone does not establish that the user required approval. In active work, verify delivery against the original criteria before [finishing](finish.md). Do not close old records in bulk.
+- Leave terminal records alone on inspection. If a requested correction shows the original goal was never met, reopen that Work with the reason, restore its shortcut and record the next action. A later regression or different outcome can use a linked new Work.
+- For real concurrency, apply [scope boundaries](parallel.md) before execution. For a new unrelated goal, use [start](start.md).

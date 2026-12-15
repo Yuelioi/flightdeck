@@ -1,29 +1,20 @@
-# Start work
+# Start durable work
 
-Use this branch when the user wants repository work to survive future sessions.
+Use Work for an independent outcome that needs a handoff, or when the user asks for a durable record. Check existing Focus or the Work overview for the same goal. A follow-up that belongs to an open Work stays there.
 
-1. Create durable Work when the user asks, the goal is likely to cross sessions or meaningful
-   commits, a specialist document or independent context is needed, or rediscovery would be costly.
-   Do not create Work for an ordinary short task.
-2. Inspect the repository, `flightdeck/deck.md`, and existing `flightdeck/work/*/index.md` files.
-   Reuse a matching Open Work instead of creating a duplicate.
-3. Choose a short stable `work-id`. Create `flightdeck/`, `deck.md`, and the Work directory when
-   absent. Ensure root `AGENTS.md` has one short provider-neutral instruction directing durable work
-   through Flightdeck; preserve unrelated repository instructions.
-4. Create `index.md` with Status `Open` and a real `context.md`. Write present project truth, not
-   instructions to a future agent.
-5. Add `plan.md` only for meaningful stages, acceptance checks, or uncertainty that a flat Next
-   would lose. Create a Slice only when a linked Plan item needs durable local execution detail.
-   If the Goal is clear but the route is not, read [wayfinding.md](wayfinding.md).
-6. Add the Work to the deck's one Open Work list and mark it as the sole Focus. Preserve other Open
-   Work and useful project links.
-7. Write one executable Next action with at most three local links required to perform it. Other
-   supporting material belongs under References and stays lazy.
-8. Perform the main skill's bounded Knowledge check for the first action.
-9. Report the Work's Goal and first Next, then begin the requested work.
+## First use
 
-The first Next action must be executable. Initial context should contain only facts, constraints,
-terms, and decisions that a fresh session would otherwise have to rediscover.
+For a new workspace, create [deck.md](../assets/deck.md) and the [Work overview](../assets/work-index.md) together with the first Work. Use the loaded plugin manifest version, including build metadata, or the standalone skill's metadata version for a standalone install. Check the local ignore rule and [repository pointer](navigation.md). Respect write restrictions. Do not initialize an empty desk or change a marker in an existing desk during an ordinary start.
 
-Starting Work authorizes these repository-local Markdown changes. It does not authorize commits,
-publication, remote writes, or relocating another skill's output.
+## One record first
+
+Create `work/<stable-id>/work.md` from [the Work template](../assets/work.md). Name the outcome and observable acceptance, record constraints and current evidence, and give one executable next step. Use `Open`. Do not invent completed work or add a review gate. Link the record directly from Focus and `work/index.md`. Preserve other entries unless the user explicitly puts a Work aside.
+
+Expand only what would otherwise make recovery harder.
+
+- A significant sequence or dependency belongs in a [Plan](../assets/plan.md). Link it from the record and keep its acceptance conditions in one place.
+- Lengthy stable background can live in [Context](../assets/context.md). Keep immediate constraints visible in the Work.
+- A stage needing independent execution detail may use a [Slice](../assets/slice.md). Link it from the Work or Plan and point Next at the active stage. Put current evidence in the Slice, the overall outcome in the Work.
+- Use [navigation](navigation.md) if branching needs an overview. Do not create empty folders or a duplicate index beside `work.md`.
+
+Verify that the next operator can reach the record and identify what to do. Continue the authorized task.

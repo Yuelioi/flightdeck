@@ -1,14 +1,9 @@
 # {Work title} plan
 
-## {Stage name}
+## Approach
 
-- [ ] {A meaningful result that does not need its own Slice page.}
-- [ ] [{A durable deliverable or decision}](slices/{slice-name}.md)
-
-## Not yet specified
-
-- {In-scope uncertainty that cannot yet be formulated as a Slice. Omit this section when unnecessary.}
+{Outcomes, ordering, dependencies and open decisions that affect delivery. Link detailed stages only when useful.}
 
 ## Acceptance
 
-- [ ] {Evidence that the outcome is complete.}
+{What must be observed before the goal is met. Keep progress in the Work or active Slice.}

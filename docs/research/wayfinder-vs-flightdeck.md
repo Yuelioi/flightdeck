@@ -1,5 +1,7 @@
 # Wayfinder 与 Flightdeck：职责边界与吸收建议
 
+> 本文记录早期版本的设计对比。当前的任务恢复和并行协作方式见[使用说明](../../README.zh.md)。
+
 ## 结论
 
 Wayfinder 解决的是**目标明确但路径仍在迷雾中的大型决策工作**：它以 Issue Tracker
@@ -32,9 +34,9 @@ Flightdeck 明确假定同一仓库同一时刻只有一个顶层 AI 会话。�
 
 Wayfinder 对自身边界说得很明确：Ticket 解决的是决定，而不是 build Slice；默认不执行
 Destination，仅允许 Map Notes 显式覆盖这一默认值。参见
-[Wayfinder：开篇与 Plan, don't do](../../references/mattpocock-skills/skills/engineering/wayfinder/SKILL.md#plan-dont-do)。
+[Wayfinder：开篇与 Plan, don't do](https://github.com/mattpocock/skills/blob/9603c1cc8118d08bc1b3bf34cf714f62178dea3b/skills/engineering/wayfinder/SKILL.md#plan-dont-do)。
 Flightdeck 则把 Slice 定义为可交付、可验证且可跨会话或提交的执行单位，并明确 Plan
-负责完成汇总。参见 [CONTEXT：Product language](../../CONTEXT.md#product-language)、
+负责完成汇总。参见 [CONTEXT：Product language](https://github.com/Yuelioi/flightdeck/blob/f54c484f59d420683ab4a736c5cdbaea71cf71ba/CONTEXT.md#product-language)、
 [ADR-0001](../adr/0001-slices-are-durable-work-units.md) 与
 [ADR-0003](../adr/0003-plan-owns-slice-completion.md)。
 
@@ -45,7 +47,7 @@ Flightdeck 则把 Slice 定义为可交付、可验证且可跨会话或提交�
 Map 只保留 Destination、Notes、Decisions so far、Not yet specified 和 Out of scope。
 每个决定只在对应 Ticket 中保留完整答案；Map 仅写一行 gist 和链接。这与 Flightdeck
 “Plan 是汇总、Slice 是局部详情”的分层非常接近。参见
-[Wayfinder：The Map](../../references/mattpocock-skills/skills/engineering/wayfinder/SKILL.md#the-map)
+[Wayfinder：The Map](https://github.com/mattpocock/skills/blob/9603c1cc8118d08bc1b3bf34cf714f62178dea3b/skills/engineering/wayfinder/SKILL.md#the-map)
 和 [ADR-0003](../adr/0003-plan-owns-slice-completion.md)。
 
 ### 2. Frontier 不是预先穷举出来的计划
@@ -53,26 +55,26 @@ Map 只保留 Destination、Notes、Decisions so far、Not yet specified 和 Out
 Wayfinder 刻意允许地图不完整。只有问题已经能被精确表述时才创建 Ticket；尚不能精确
 描述的在 `Not yet specified` 中保留为 fog，前置决定完成后再逐步“毕业”为新 Ticket。
 这避免在缺乏事实时制造虚假的 30 步完整计划。参见
-[Wayfinder：Fog of war](../../references/mattpocock-skills/skills/engineering/wayfinder/SKILL.md#fog-of-war)。
+[Wayfinder：Fog of war](https://github.com/mattpocock/skills/blob/9603c1cc8118d08bc1b3bf34cf714f62178dea3b/skills/engineering/wayfinder/SKILL.md#fog-of-war)。
 
 ### 3. Ticket 类型选择的是解决方法
 
 Research、Prototype、Grilling 和 Task 不是四套生命周期，而是四种清除不确定性的办法；
 其中 Research 是 AFK，Prototype 与 Grilling 必须让人实际参与，Task 只为解除一个决定的
 阻塞。参见
-[Wayfinder：Ticket Types](../../references/mattpocock-skills/skills/engineering/wayfinder/SKILL.md#ticket-types)。
+[Wayfinder：Ticket Types](https://github.com/mattpocock/skills/blob/9603c1cc8118d08bc1b3bf34cf714f62178dea3b/skills/engineering/wayfinder/SKILL.md#ticket-types)。
 
 ### 4. 并发能力依赖 Tracker
 
 Ticket 必须先指派再开展工作，指派就是 claim；blocking 使用 Tracker 原生依赖；frontier
 是“open + unblocked + unclaimed”的子 Issue 集合。Wayfinder 还允许研究 Ticket 由子代理
 并行处理，并要求不同会话预期 Tracker 正在被并发修改。参见
-[Wayfinder：Tickets](../../references/mattpocock-skills/skills/engineering/wayfinder/SKILL.md#tickets)
-和 [Wayfinder：Invocation](../../references/mattpocock-skills/skills/engineering/wayfinder/SKILL.md#invocation)。
+[Wayfinder：Tickets](https://github.com/mattpocock/skills/blob/9603c1cc8118d08bc1b3bf34cf714f62178dea3b/skills/engineering/wayfinder/SKILL.md#tickets)
+和 [Wayfinder：Invocation](https://github.com/mattpocock/skills/blob/9603c1cc8118d08bc1b3bf34cf714f62178dea3b/skills/engineering/wayfinder/SKILL.md#invocation)。
 
 `agents/openai.yaml` 只声明显示信息并禁止隐式调用，没有补充持久状态或本地实现；所以
 Wayfinder 的并发保证确实来自外部 Tracker，而不是 skill 自身。
-参见 [Wayfinder agent policy](../../references/mattpocock-skills/skills/engineering/wayfinder/agents/openai.yaml)。
+参见 [Wayfinder agent policy](https://github.com/mattpocock/skills/blob/9603c1cc8118d08bc1b3bf34cf714f62178dea3b/skills/engineering/wayfinder/agents/openai.yaml)。
 
 ## 与 Flightdeck 的重叠
 
@@ -118,15 +120,15 @@ Flightdeck Plan 是有序完成汇总；Wayfinder 则不预先创建仍在 fog �
 分支也不能提供实时 frontier 查询。Flightdeck 因此把多个独立顶层会话排除在支持范围外，
 而不是用 Tracker、锁或兼容代码模拟 Wayfinder 的并发保证。一个顶层会话内部可以协调
 子代理，但由它统一写回权威状态。当前 Flightdeck 的产品边界也明确它不是 workflow runtime。
-参见 [CONTEXT：Product boundaries](../../CONTEXT.md#product-boundaries)。
+参见 [CONTEXT：Product boundaries](https://github.com/Yuelioi/flightdeck/blob/f54c484f59d420683ab4a736c5cdbaea71cf71ba/CONTEXT.md#product-boundaries)。
 
 ### Git 自动化政策冲突
 
 Wayfinder 会为研究 Ticket 建 throwaway branch；Flightdeck 明确 Git 操作服从项目政策，
 不应由保存仪式自动触发。研究分支只能在项目规则和用户授权允许时创建，不能成为
 Flightdeck 核心恢复协议。参见
-[Wayfinder：Chart the map](../../references/mattpocock-skills/skills/engineering/wayfinder/SKILL.md#chart-the-map)
-与 [CONTEXT：Product boundaries](../../CONTEXT.md#product-boundaries)。
+[Wayfinder：Chart the map](https://github.com/mattpocock/skills/blob/9603c1cc8118d08bc1b3bf34cf714f62178dea3b/skills/engineering/wayfinder/SKILL.md#chart-the-map)
+与 [CONTEXT：Product boundaries](https://github.com/Yuelioi/flightdeck/blob/f54c484f59d420683ab4a736c5cdbaea71cf71ba/CONTEXT.md#product-boundaries)。
 
 ## 建议吸收的方法
 

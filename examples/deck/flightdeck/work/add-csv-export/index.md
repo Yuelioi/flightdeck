@@ -1,30 +1,9 @@
 # Add CSV export
 
-## Goal
+Filtered order CSV downloads, encoding and HTTP delivery.
 
-Let users download the currently filtered orders as a correctly encoded CSV file.
-
-## Status
-
-Open
-
-## Current
-
-The output contract is accepted and the service query is implemented. The HTTP handler and its
-integration test remain.
-
-## Next
-
-Implement the streaming download handler through the
-[current Delivery Slice](slices/03-add-streaming-handler.md).
-
-## Progress
-
-- Confirmed that export uses the visible filters rather than the complete order set.
-- Defined UTF-8, header order, quoting, and filename behavior.
-- Added the filtered export query and unit coverage.
-
-## References
-
-- [CSV safety guidance](../../knowledge/engineering/csv-export.md) — reusable spreadsheet and
-  encoding considerations.
+- [Work](work.md) — Goal, current situation and next action; read to resume.
+- [Add CSV export context](context.md) — stable facts and constraints.
+- [Add CSV export plan](plan.md) — intended approach, order and acceptance.
+- [CSV export supporting material](references/index.md) — supporting topics and document navigation.
+- [CSV export execution detail](slices/index.md) — supporting topics and document navigation.

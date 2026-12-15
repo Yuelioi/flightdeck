@@ -16,3 +16,9 @@ node_modules/
 tmp/
 
 .claude
+
+# Local work records; published templates and examples live elsewhere.
+/flightdeck/
+
+# Per-task scratch
+/.task/

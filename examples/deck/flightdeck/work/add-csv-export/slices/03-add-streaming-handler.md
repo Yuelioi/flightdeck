@@ -14,7 +14,7 @@ currently exercises the streaming response.
 
 Implement the handler against the [CSV output contract](../references/output-format.md).
 
-## Verification
+## Acceptance
 
-- The integration test proves response headers, filtering, authorization, formula neutralization,
-  and streaming behavior.
+Verify response headers, filtering, authorization, formula neutralization and streaming
+in the integration test.

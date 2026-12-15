@@ -1,18 +1,14 @@
-# Finish or stop work
+# Close the selected Work
 
-Use a terminal state only when the Work is no longer Open.
+Compare the full goal and acceptance with actual evidence. Preserve the original scope, including required tests, delivery steps and any explicit user or project review requirement.
 
-1. Inspect the final repository state and run verification proportional to the change.
-2. Set Status to `Finished` only when the Goal and applicable acceptance checks are satisfied. Set
-   Status to `Stopped` when an unsatisfied Goal is deliberately cancelled, superseded, or no longer
-   valuable, and record the reason under Current.
-3. Set Next to `None`, keep concise final outcomes under Progress, update stable context, and
-   complete only the Plan items actually delivered.
-4. Remove the terminal Work from the deck's Open Work list. If Open Work remains, preserve a valid
-   Focus or choose the clearest next Work; when ambiguous, ask the user. An empty list has no Focus.
-5. Keep the Work page, context, Plan, Slices, and useful References in the same directory. Do not
-   archive, move, rename, or delete them as lifecycle ceremony.
-6. Report the outcome, verification, reason for stopping when applicable, and residual risk.
+| Situation | Record |
+| --- | --- |
+| All required outcomes verified, no outstanding gate | `Finished`. Record what was delivered and how it was checked. No extra confirmation. |
+| Incomplete, failed or unverified outcome | `Open`. State what remains and the next action that can resolve it. |
+| The user or project explicitly requires sign-off and it is still pending | `Open`. Record the exact decision needed. Ask only if needed for the task. An existing approval for the same delivery counts. |
+| The user cancels or deliberately supersedes an unmet goal | `Stopped`. Preserve the reason and useful partial results. |
 
-A blocker does not make Work terminal. Record the blocking condition in Current and leave Status
-`Open` with one concrete Next action that could resolve or recheck it.
+For Finished or Stopped, set Next to `None`. Reread Deck and remove only this Work from Focus. Keep the Work directory, evidence, overview entry and other Focus choices. Do not promote another Work automatically. Report results and material limitations. No separate close-out prompt or background reminder.
+
+A save-only request follows [save](save.md). Silence, a session ending, a missing shortcut, or a new topic does not cancel work or waive required review. History inspection and upgrades preserve existing lifecycle decisions. Do not use an unrequested commit, publication or deployment as a condition for finishing.
